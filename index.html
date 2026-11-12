@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090f">
+<title>HASP — Phone Verification</title>
+<link rel="stylesheet" href="hasp.css">
+</head>
+<body>
+<main class="workspace">
+  <header class="topbar">
+    <div class="traffic"><i></i><i></i><i></i></div>
+    <div class="brand">HASP — <span>HTML</span> · <b>CSS</b> · <em>JS</em></div>
+    <div class="path">localhost / hasp</div>
+  </header>
+
+  <section class="hasp-card" id="hasp" data-state="idle">
+    <div class="card-heading">
+      <h1 id="heading">Check your phone</h1>
+      <p id="description">Enter the 4-digit code we sent to <strong>+1 415 ••• 0142</strong>.</p>
+    </div>
+
+    <div class="lock-scene">
+      <svg class="hasp-shackle" viewBox="0 0 120 80" aria-hidden="true">
+        <path d="M17 75V42C17 18 36 5 60 5s43 13 43 37v33" />
+      </svg>
+      <div class="hasp-body">
+        <form id="otpForm" autocomplete="on">
+          <label class="sr-only" for="otp">Four digit verification code</label>
+          <input id="otp" class="hasp-input" type="text" inputmode="numeric"
+            pattern="[0-9]*" maxlength="4" autocomplete="one-time-code"
+            aria-label="Four digit verification code" autofocus>
+          <div class="digit-slots" id="digitSlots" aria-hidden="true">
+            <span class="digit-slot active"><b>–</b></span>
+            <span class="digit-slot"><b>–</b></span>
+            <span class="digit-slot"><b>–</b></span>
+            <span class="digit-slot"><b>–</b></span>
+          </div>
+          <button class="verify-hit" type="submit" aria-label="Verify code"></button>
+        </form>
+      </div>
+      <div class="lock-glow"></div>
+    </div>
+
+    <p class="hasp-status" id="status" role="status" aria-live="polite"></p>
+    <button class="resend" id="resend" type="button" disabled>
+      <span class="resend-ring"></span>
+      <span id="resendText">Resend code in 0:29</span>
+    </button>
+
+    <div class="success-actions" id="successActions" hidden>
+      <button type="button" id="continueButton">Continue</button>
+    </div>
+  </section>
+
+  <section class="code-grid" aria-label="Code excerpts from the video">
+    <article class="code-panel html-panel">
+      <h2><i></i>index.html</h2>
+      <pre><code><tag>&lt;div</tag> <attr>class</attr>=<str>"hasp-lock"</str><tag>&gt;</tag>
+  <tag>&lt;svg</tag> <attr>class</attr>=<str>"hasp-shackle"</str>
+    viewBox=<str>"0 0 120 80"</str><tag>&gt;&lt;/svg&gt;</tag>
+  <tag>&lt;div</tag> <attr>class</attr>=<str>"hasp-body"</str><tag>&gt;</tag>
+    <tag>&lt;input</tag> <attr>class</attr>=<str>"hasp-input"</str>
+      id=<str>"otp"</str> type=<str>"text"</str><tag>&gt;</tag>
+    <tag>&lt;span</tag> <attr>class</attr>=<str>"hasp-wheel"</str><tag>&gt;</tag>
+  <tag>&lt;/div&gt;</tag>
+<tag>&lt;/div&gt;</tag></code></pre>
+    </article>
+    <article class="code-panel css-panel">
+      <h2><i></i>hasp.css</h2>
+      <pre><code><sel>.hasp[data-state='success']</sel>
+ .hasp-shackle {
+  translate: 0 -18px;
+  rotate: 28deg;
+}
+<sel>.hasp[data-state='error']</sel>
+ .hasp-status {
+  color: var(--hasp-bad);
+}</code></pre>
+    </article>
+    <article class="code-panel js-panel">
+      <h2><i></i>hasp.js</h2>
+      <pre><code><comment>// longer rolls take longer</comment>
+strip.style.setProperty(
+ '--hasp-roll',
+ `${Math.min(640,
+  240 + dist * 40)}ms`);
+input.setAttribute(
+ 'autocomplete',
+ 'one-time-code');</code></pre>
+    </article>
+  </section>
+  <footer><span class="online"></span> Secure verification demo <span class="footer-right">Local interaction · no SMS sent</span></footer>
+</main>
+<script src="hasp.js"></script>
+</body>
+</html>
